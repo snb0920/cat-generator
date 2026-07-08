@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>고양이 짤 생성기</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0px;
+        }
+
+        #input-box{
+            width: 900px;
+            height: 600px;
+
+            background-color: blanchedalmond;
+
+            border: 2px solid crimson;
+
+            padding-top: 20px;
+        }
+
+        #data{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #main-title{
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+
+        #main-explain1{
+            font-size: 28px;
+        }
+        
+        #main-explain2{
+            font-size: 28px;
+            margin-bottom: 50px;
+        }
+
+        .explanation{
+            font-size: 40px;
+        }
+
+        #name-box{
+            font-size: 40px;
+            width: 200px;
+        }
+
+        #name-input{
+            margin-bottom: 20px;
+        }
+
+        #year-box{
+            font-size: 40px;
+            width: 100px;
+        }
+
+        #month-box{
+            font-size: 40px;
+            width: 60px;
+        }
+
+        #day-box{
+            font-size: 40px;
+            width:60px;
+        }
+
+        #birth-input{
+            margin-bottom: 50px;
+        }
+
+        #confirm-button{
+            width: 180px;
+            height: 80px;
+            font-size: 28px;
+        }
+
+        #cat-result{
+            width: 900px;
+        }
+
+        #cat-result img{
+            width: 900px;
+            height: auto;
+        }
+
+        
+    </style>
+</head>
+
+<body>
+    <div id="input-box">
+        <div id="data">
+            <h2 id="main-title">고양이 짤 생성기</h2>
+
+            <p id="main-explain1">이름과 생년월일을 입력해</p>
+            <p id="main-explain2">당신에게 어울리는 고양이 짤을 생성해보세요</p>
+
+            <div id="name-input">
+                <label for="name-box" class="explanation">이름: </label>
+                <input id="name-box" type="text">
+            </div>
+
+            <div id="birth-input">
+                <label for="year-box" class="explanation">생년월일: </label>
+
+                <input id="year-box" type="text">
+                <span class="explanation">년 </span>
+
+                <input id="month-box" type="text">
+                <span class="explanation">월 </span>
+
+                <input id="day-box" type="text">
+                <span class="explanation">일</span>
+
+            </div>
+            <button id="confirm-button">생성하기</button>
+        </div>
+    </div>
+    <div id="cat-result">
+    </div>
+
+    <script>
+        const button = document.getElementById("confirm-button");
+        const namevalue = document.getElementById("name-box");
+        const yearvalue = document.getElementById("year-box");
+        const monthvalue = document.getElementById("month-box");
+        const dayvalue = document.getElementById("day-box");
+        const result = document.getElementById("cat-result");
+        const img = document.createElement("img");
+
+        button.addEventListener("click", function(){
+            console.log("버튼 눌림");
+            const name = namevalue.value
+            const yearText = yearvalue.value
+            const monthText = monthvalue.value
+            const dayText = dayvalue.value
+            let year = Number(yearText);
+            let month = Number(monthText);
+            let day = Number(dayText);
+            let total = ""
+
+            if (name.trim() === ""){
+                alert("이름을 입력해주세요.");
+                return;
+            };
+            
+            if (yearText.trim() === ""){
+                alert("출생년도를 입력해주세요.");
+                return;
+            };
+
+            if (monthText.trim() === ""){
+                alert("출생월를 입력해주세요.");
+                return;
+            };
+
+            if (dayText.trim() === ""){
+                alert("출생일를 입력해주세요.");
+                return;
+            };
+
+            if (year < 1900 ||
+                year > 2026 ||
+                !Number.isInteger(year) ||
+                yearText.includes(".")
+            ){
+                alert("올바른 출생년도를 입력해주세요.");
+                return;
+            }; 
+
+            if (month < 1 ||
+                month > 12 ||
+                !Number.isInteger(month) ||
+                monthText.includes(".")
+            ){
+                alert("올바른 출생월을 입력해주세요.");
+                return;
+            }; 
+
+            let maxDay = 31;
+            if (month === 2){
+                maxDay = 29
+            }
+            else if (month === 4 || month === 6 || month === 9 || month === 11) {
+                maxDay = 30
+            };
+
+            if (day < 1 ||
+                day > maxDay ||
+                !Number.isInteger(day) ||
+                dayText.includes(".")
+            ){
+                alert("올바른 출생일를 입력해주세요.");
+                return;
+            }; 
+
+            if (monthText.length === 1) {
+                console.log("월 한 자리");
+                month = "0" + monthText;
+            };
+
+            if (dayText.length === 1) {
+                console.log("일 한 자리");
+                day = "0" + dayText;
+            };
+
+            total = name + year + month + day;
+            console.log(total);
+            
+            let number = 0;
+            for(let i = 0; i < total.length; i++){
+                number = number * 23 + total.charCodeAt(i);
+                number = number % 15;
+            }
+            console.log(number);
+
+            let catNumber = String(number);
+            catNumber = catNumber.padStart(3,"0");
+            const imgPath = "assets/cat" + catNumber + ".webp"
+            img.src = imgPath;
+            result.appendChild(img);
+        });
+        
+    </script>
+
+</body>
+</html>
